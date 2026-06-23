@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Orders — PandaStore{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>📦 Orders</h1>
+    <form method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Search orders..." value="{{ search }}">
+        <select name="status">
+            <option value="">All Status</option>
+            <option value="pending" {% if status_filter=='pending' %}selected{% endif %}>Pending</option>
+            <option value="processing" {% if status_filter=='processing' %}selected{% endif %}>Processing</option>
+            <option value="completed" {% if status_filter=='completed' %}selected{% endif %}>Completed</option>
+            <option value="cancelled" {% if status_filter=='cancelled' %}selected{% endif %}>Cancelled</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+</div>
+<div class="table-card">
+    <table class="data-table">
+        <thead>
+            <tr><th>Code</th><th>User</th><th>Item</th><th>Qty</th><th>Total</th><th>Status</th><th>Payment</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for o in orders %}
+            <tr>
+                <td><code>{{ o[0] }}</code></td>
+                <td>{{ o[1] or 'N/A' }}</td>
+                <td>{{ o[2] or 'N/A' }}</td>
+                <td>{{ o[3] }}</td>
+                <td>${{ "%.2f"|format(o[4]) }}</td>
+                <td><span class="badge badge-{{ o[5] }}">{{ o[5] }}</span></td>
+                <td>{{ o[6] }}</td>
+                <td>{{ o[7][:10] }}</td>
+                <td>
+                    <form method="POST" action="/orders/{{ o[0] }}/update" class="inline-form">
+                        <select name="status">
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Tickets — PandaStore{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>🎫 Support Tickets</h1>
+    <div class="tab-group">
+        <a href="?status=open" class="tab {% if status_filter=='open' %}active{% endif %}">Open</a>
+        <a href="?status=closed" class="tab {% if status_filter=='closed' %}active{% endif %}">Closed</a>
+    </div>
+</div>
+<div class="table-card">
+    <table class="data-table">
+        <thead>
+            <tr><th>Code</th><th>User</th><th>Subject</th><th>Priority</th><th>Status</th><th>Created</th></tr>
+        </thead>
+        <tbody>
+            {% for t in tickets %}
+            <tr>
+                <td><code>{{ t[1] }}</code></td>
+                <td>{{ t[12] or t[2] }}</td>
+                <td>{{ t[4] }}</td>
+                <td><span class="badge badge-{{ 'pending' if t[6]=='normal' else 'processing' }}">{{ t[6] }}</span></td>
+                <td><span class="badge badge-{{ 'completed' if t[5]=='closed' else 'pending' }}">{{ t[5] }}</span></td>
+                <td>{{ t[8][:16] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

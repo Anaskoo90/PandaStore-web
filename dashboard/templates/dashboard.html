@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — PandaStore{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>📊 Dashboard</h1>
+    <span class="page-sub">Welcome back, {{ session.username }}</span>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+            <div class="stat-value">{{ stats.total_users }}</div>
+            <div class="stat-label">Total Users</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+            <div class="stat-value">{{ stats.total_orders }}</div>
+            <div class="stat-label">Total Orders</div>
+        </div>
+    </div>
+    <div class="stat-card accent">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+            <div class="stat-value">${{ "%.2f"|format(stats.total_revenue) }}</div>
+            <div class="stat-label">Revenue</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🎫</div>
+        <div class="stat-info">
+            <div class="stat-value">{{ stats.open_tickets }}</div>
+            <div class="stat-label">Open Tickets</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🔫</div>
+        <div class="stat-info">
+            <div class="stat-value">{{ stats.active_items }}</div>
+            <div class="stat-label">Active Items</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-info">
+            <div class="stat-value">{{ stats.pending_orders }}</div>
+            <div class="stat-label">Pending Orders</div>
+        </div>
+    </div>
+</div>
+
+<div class="tables-grid">
+    <div class="table-card">
+        <h2>📦 Recent Orders</h2>
+        <table class="data-table">
+            <thead>
+                <tr><th>Code</th><th>User</th><th>Item</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for o in recent_orders %}
+                <tr>
+                    <td><code>{{ o[0] }}</code></td>
+                    <td>{{ o[1] or 'Unknown' }}</td>
+                    <td>{{ o[2] or 'N/A' }}</td>
+                    <td>${{ "%.2f"|format(o[3]) }}</td>
+                    <td><span class="badge badge-{{ o[4] }}">{{ o[4] }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-card">
+        <h2>👥 Recent Users</h2>
+        <table class="data-table">
+            <thead>
+                <tr><th>Username</th><th>Balance</th><th>Orders</th><th>Joined</th></tr>
+            </thead>
+            <tbody>
+                {% for u in recent_users %}
+                <tr>
+                    <td>{{ u[0] }}</td>
+                    <td>${{ "%.2f"|format(u[2]) }}</td>
+                    <td>{{ u[3] }}</td>
+                    <td>{{ u[4][:10] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

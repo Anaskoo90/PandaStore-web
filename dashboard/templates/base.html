@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PandaStore Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+{% if session.logged_in %}
+<nav class="sidebar">
+    <div class="sidebar-logo">
+        <span class="logo-icon">🐼</span>
+        <span class="logo-text">PandaStore</span>
+    </div>
+    <ul class="sidebar-nav">
+        <li><a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">📊 Dashboard</a></li>
+        <li><a href="{{ url_for('orders') }}" class="{% if request.endpoint == 'orders' %}active{% endif %}">📦 Orders</a></li>
+        <li><a href="{{ url_for('users') }}" class="{% if request.endpoint == 'users' %}active{% endif %}">👥 Users</a></li>
+        <li><a href="{{ url_for('items') }}" class="{% if request.endpoint == 'items' %}active{% endif %}">🔫 Items</a></li>
+        <li><a href="{{ url_for('tickets') }}" class="{% if request.endpoint == 'tickets' %}active{% endif %}">🎫 Tickets</a></li>
+        <li><a href="{{ url_for('reviews') }}" class="{% if request.endpoint == 'reviews' %}active{% endif %}">⭐ Reviews</a></li>
+        <li><a href="{{ url_for('wallet') }}" class="{% if request.endpoint == 'wallet' %}active{% endif %}">💰 Wallet</a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <a href="{{ url_for('logout') }}" class="logout-btn">🚪 Logout</a>
+    </div>
+</nav>
+<main class="main-content">
+{% endif %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+{% if session.logged_in %}
+</main>
+{% endif %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

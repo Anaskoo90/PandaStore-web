@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Reviews — PandaStore{% endblock %}
+{% block content %}
+<div class="page-header"><h1>⭐ Reviews</h1></div>
+<div class="table-card">
+    <table class="data-table">
+        <thead>
+            <tr><th>User</th><th>Order</th><th>Rating</th><th>Comment</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+            {% for r in reviews %}
+            <tr>
+                <td>{{ r[7] or r[1] }}</td>
+                <td><code>{{ r[8] or 'N/A' }}</code></td>
+                <td>{{ '⭐' * r[3] }}</td>
+                <td>{{ r[4][:80] }}</td>
+                <td>{{ r[5][:10] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

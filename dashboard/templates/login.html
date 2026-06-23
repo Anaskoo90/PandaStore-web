@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Login — PandaStore{% endblock %}
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-logo">
+            <span class="logo-icon-lg">🐼</span>
+            <h1>PandaStore</h1>
+            <p>ARC Raiders Marketplace</p>
+        </div>
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Login to Dashboard</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

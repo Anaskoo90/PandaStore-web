@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Wallet — PandaStore{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>💰 Wallet Transactions</h1>
+    <form method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Search..." value="{{ search }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+<div class="table-card">
+    <table class="data-table">
+        <thead>
+            <tr><th>User</th><th>Amount</th><th>Type</th><th>Description</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+            {% for t in transactions %}
+            <tr>
+                <td>{{ t[7] or t[1] }}</td>
+                <td class="{{ 'text-green' if t[2] > 0 else 'text-red' }}">${{ "%.2f"|format(t[2]) }}</td>
+                <td>{{ t[3] }}</td>
+                <td>{{ t[4][:60] }}</td>
+                <td>{{ t[6][:10] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
